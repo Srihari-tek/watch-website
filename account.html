@@ -1,11 +1,96 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Titan Inspired Website</title>
-    <style>
-        body {
+ <head>
+  <script>
+   // Security validation function for form submission
+async function validateInputSecurity(event) {
+    event.preventDefault();
+    event.stopPropagation();
+    
+    // Check if we're running via HTTP/HTTPS (not file://)
+    if (window.location.protocol === 'file:') {
+        console.warn('⚠️ Validation disabled: Running from file:// protocol. Forms will submit without validation.');
+        console.info('📝 Note: Validation works when served via HTTP/HTTPS');
+        event.target.submit();
+        return true;
+    }
+    
+    const form = event.target;
+    const formData = new FormData(form);
+    const data = {};
+    
+    // Convert FormData to JSON object
+    formData.forEach((value, key) => {
+        data[key] = value;
+    });
+    
+    // Log data being sent
+    console.log('Validating form data:', data);
+    
+    try {
+        // Construct the API URL based on current location
+        const apiUrl = window.location.origin + '/api/validate';
+        
+        const response = await fetch(apiUrl, {
+            method: "POST",
+            headers: { 
+                "Content-Type": "application/json",
+                "X-Requested-With": "XMLHttpRequest"
+            },
+            body: JSON.stringify(data),
+            credentials: 'include'
+        });
+        
+        if (!response.ok) {
+            throw new Error('HTTP error! status: ' + response.status);
+        }
+        
+        const result = await response.json();
+        console.log('Validation response:', result);
+        
+        if (result.is_attack) {
+            alert("⚠️ SECURITY ALERT!\n\nPotentially malicious input detected in your form!\n\nThreats detected: " + result.threats.join(", ") + "\n\nSubmission has been blocked for your protection.");
+            console.warn("Security validation blocked submission:", result);
+            return false;
+        }
+        
+        // Submission is safe, proceed
+        console.log("✓ Form passed security validation");
+        form.submit();
+    } catch (error) {
+        console.error("Validation error:", error);
+        // On error, ask user if they want to proceed
+        if (confirm("Could not validate input. Do you want to proceed anyway?")) {
+            form.submit();
+        }
+        return false;
+    }
+}
+
+// Add validation to all forms on page load
+document.addEventListener('DOMContentLoaded', function() {
+    const forms = document.querySelectorAll('form');
+    console.log('Found ' + forms.length + ' form(s) on page');
+    
+    // Check if running via HTTP/HTTPS
+    if (window.location.protocol === 'file:') {
+        console.warn('⚠️ Running from file:// - Validation disabled. Please serve via HTTP/HTTPS for security validation.');
+        return;
+    }
+    
+    forms.forEach((form, index) => {
+        form.addEventListener('submit', validateInputSecurity);
+        console.log('Attached security validation to form ' + (index + 1));
+    });
+});
+  </script>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Login - Titan Inspired Website
+  </title>
+  <style>
+   body {
             font-family: Arial, sans-serif;
             background-color: #2c3e50; /* Dark background */
             display: flex;
@@ -97,29 +182,38 @@
             font-size: 14px;
             margin-top: -5px;
         }
-    </style>
-</head>
-<body>
-    <div class="login-container">
-        <div class="login-image"></div>
-        <div class="login-form">
-            <h2>Login to Your Account</h2>
-            <!-- Form with JavaScript Validation -->
-            <form id="loginForm" action="dashboard.html" method="GET" onsubmit="return validateForm()">
-                <input type="text" id="username" name="username" placeholder="Username" required>
-                <div class="error-message" id="usernameError"></div>
-
-                <input type="password" id="password" name="password" placeholder="Password" required>
-                <div class="error-message" id="passwordError"></div>
-
-                <button type="submit">Login</button>
-            </form>
-            <p>Don't have an account? <a href="signup.html">Sign up</a></p>
-        </div>
-    </div>
-
-    <script>
-        function validateForm() {
+  </style>
+ </head>
+ <body>
+  <div class="login-container">
+   <div class="login-image">
+   </div>
+   <div class="login-form">
+    <h2>
+     Login to Your Account
+    </h2>
+    <!-- Form with JavaScript Validation -->
+    <form action="dashboard.html" id="loginForm" method="GET" onsubmit="return validateForm()">
+     <input id="username" name="username" placeholder="Username" required="" type="text"/>
+     <div class="error-message" id="usernameError">
+     </div>
+     <input id="password" name="password" placeholder="Password" required="" type="password"/>
+     <div class="error-message" id="passwordError">
+     </div>
+     <button type="submit">
+      Login
+     </button>
+    </form>
+    <p>
+     Don't have an account?
+     <a href="signup.html">
+      Sign up
+     </a>
+    </p>
+   </div>
+  </div>
+  <script>
+   function validateForm() {
             // Clear previous error messages
             document.getElementById("usernameError").innerHTML = "";
             document.getElementById("passwordError").innerHTML = "";
@@ -145,6 +239,6 @@
             // If form is not valid, prevent submission
             return valid;
         }
-    </script>
-</body>
+  </script>
+ </body>
 </html>
