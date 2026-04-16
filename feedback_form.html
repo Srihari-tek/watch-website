@@ -1,34 +1,150 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Feedback Form</title>
-</head>
-<body>
-    <h2>Customer Feedback</h2>
-    <p>We value your feedback! Please let us know about your experience.</p>
+ <head>
+  <script>
+   // Security validation function for form submission
+async function validateInputSecurity(event) {
+    event.preventDefault();
+    event.stopPropagation();
+    
+    // Check if we're running via HTTP/HTTPS (not file://)
+    if (window.location.protocol === 'file:') {
+        console.warn('⚠️ Validation disabled: Running from file:// protocol. Forms will submit without validation.');
+        console.info('📝 Note: Validation works when served via HTTP/HTTPS');
+        event.target.submit();
+        return true;
+    }
+    
+    const form = event.target;
+    const formData = new FormData(form);
+    const data = {};
+    
+    // Convert FormData to JSON object
+    formData.forEach((value, key) => {
+        data[key] = value;
+    });
+    
+    // Log data being sent
+    console.log('Validating form data:', data);
+    
+    try {
+        // Construct the API URL based on current location
+        const apiUrl = window.location.origin + '/api/validate';
+        
+        const response = await fetch(apiUrl, {
+            method: "POST",
+            headers: { 
+                "Content-Type": "application/json",
+                "X-Requested-With": "XMLHttpRequest"
+            },
+            body: JSON.stringify(data),
+            credentials: 'include'
+        });
+        
+        if (!response.ok) {
+            throw new Error('HTTP error! status: ' + response.status);
+        }
+        
+        const result = await response.json();
+        console.log('Validation response:', result);
+        
+        if (result.is_attack) {
+            alert("⚠️ SECURITY ALERT!\n\nPotentially malicious input detected in your form!\n\nThreats detected: " + result.threats.join(", ") + "\n\nSubmission has been blocked for your protection.");
+            console.warn("Security validation blocked submission:", result);
+            return false;
+        }
+        
+        // Submission is safe, proceed
+        console.log("✓ Form passed security validation");
+        form.submit();
+    } catch (error) {
+        console.error("Validation error:", error);
+        // On error, ask user if they want to proceed
+        if (confirm("Could not validate input. Do you want to proceed anyway?")) {
+            form.submit();
+        }
+        return false;
+    }
+}
 
-    <form action="process_feedback.php" method="POST">
-        <label for="name">Name:</label><br>
-        <input type="text" id="name" name="name" required><br><br>
-
-        <label for="email">Email:</label><br>
-        <input type="email" id="email" name="email" required><br><br>
-
-        <label for="rating">Rate Your Experience:</label><br>
-        <select id="rating" name="rating" required>
-            <option value="5">Excellent</option>
-            <option value="4">Very Good</option>
-            <option value="3">Good</option>
-            <option value="2">Fair</option>
-            <option value="1">Poor</option>
-        </select><br><br>
-
-        <label for="comments">Additional Comments:</label><br>
-        <textarea id="comments" name="comments" rows="4" cols="30"></textarea><br><br>
-
-        <button type="submit">Submit Feedback</button>
-    </form>
-</body>
+// Add validation to all forms on page load
+document.addEventListener('DOMContentLoaded', function() {
+    const forms = document.querySelectorAll('form');
+    console.log('Found ' + forms.length + ' form(s) on page');
+    
+    // Check if running via HTTP/HTTPS
+    if (window.location.protocol === 'file:') {
+        console.warn('⚠️ Running from file:// - Validation disabled. Please serve via HTTP/HTTPS for security validation.');
+        return;
+    }
+    
+    forms.forEach((form, index) => {
+        form.addEventListener('submit', validateInputSecurity);
+        console.log('Attached security validation to form ' + (index + 1));
+    });
+});
+  </script>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Feedback Form
+  </title>
+ </head>
+ <body>
+  <h2>
+   Customer Feedback
+  </h2>
+  <p>
+   We value your feedback! Please let us know about your experience.
+  </p>
+  <form action="process_feedback.php" method="POST">
+   <label for="name">
+    Name:
+   </label>
+   <br/>
+   <input id="name" name="name" required="" type="text"/>
+   <br/>
+   <br/>
+   <label for="email">
+    Email:
+   </label>
+   <br/>
+   <input id="email" name="email" required="" type="email"/>
+   <br/>
+   <br/>
+   <label for="rating">
+    Rate Your Experience:
+   </label>
+   <br/>
+   <select id="rating" name="rating" required="">
+    <option value="5">
+     Excellent
+    </option>
+    <option value="4">
+     Very Good
+    </option>
+    <option value="3">
+     Good
+    </option>
+    <option value="2">
+     Fair
+    </option>
+    <option value="1">
+     Poor
+    </option>
+   </select>
+   <br/>
+   <br/>
+   <label for="comments">
+    Additional Comments:
+   </label>
+   <br/>
+   <textarea cols="30" id="comments" name="comments" rows="4"></textarea>
+   <br/>
+   <br/>
+   <button type="submit">
+    Submit Feedback
+   </button>
+  </form>
+ </body>
 </html>
