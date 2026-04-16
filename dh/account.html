@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Titan Inspired Website</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #2c3e50; /* Dark background */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .login-container {
+            display: flex;
+            flex-direction: row;
+            background: #34495e; /* Dark grey-blue background */
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+            border-radius: 10px;
+            overflow: hidden;
+            width: 800px;
+            height: 450px;
+        }
+
+        .login-image {
+            width: 50%;
+            height: 100%;
+            background: url('login_icon.png') no-repeat center center/cover;
+            background-size: contain;
+        }
+
+        .login-form {
+            width: 50%;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            color: #ecf0f1; /* Light text color */
+        }
+
+        .login-form h2 {
+            margin-bottom: 20px;
+            color: #ecf0f1; /* Light text color */
+            font-size: 24px;
+        }
+
+        .login-form input {
+            width: 80%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 1px solid #7f8c8d; /* Light grey border */
+            border-radius: 5px;
+            font-size: 16px;
+            text-align: left;
+            background-color: #2c3e50; /* Dark background for input */
+            color: #ecf0f1; /* Light text inside inputs */
+        }
+
+        .login-form button {
+            width: 80%;
+            padding: 12px;
+            background: #e67e22; /* Orange button */
+            border: none;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+
+        .login-form button:hover {
+            background: #d35400; /* Darker orange on hover */
+        }
+
+        .login-form p {
+            margin-top: 10px;
+            text-align: left;
+            color: #ecf0f1; /* Light text for the paragraph */
+        }
+
+        .login-form a {
+            color: #e67e22; /* Orange color for links */
+            text-decoration: none;
+        }
+
+        .login-form a:hover {
+            text-decoration: underline;
+        }
+
+        .error-message {
+            color: #e74c3c; /* Red error messages */
+            font-size: 14px;
+            margin-top: -5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <div class="login-image"></div>
+        <div class="login-form">
+            <h2>Login to Your Account</h2>
+            <!-- Form with JavaScript Validation -->
+            <form id="loginForm" action="dashboard.html" method="GET" onsubmit="return validateForm()">
+                <input type="text" id="username" name="username" placeholder="Username" required>
+                <div class="error-message" id="usernameError"></div>
+
+                <input type="password" id="password" name="password" placeholder="Password" required>
+                <div class="error-message" id="passwordError"></div>
+
+                <button type="submit">Login</button>
+            </form>
+            <p>Don't have an account? <a href="signup.html">Sign up</a></p>
+        </div>
+    </div>
+
+    <script>
+        function validateForm() {
+            // Clear previous error messages
+            document.getElementById("usernameError").innerHTML = "";
+            document.getElementById("passwordError").innerHTML = "";
+
+            // Get values from input fields
+            var username = document.getElementById("username").value;
+            var password = document.getElementById("password").value;
+
+            var valid = true;
+
+            // Username validation (not empty)
+            if (username.trim() === "") {
+                document.getElementById("usernameError").innerHTML = "Username is required.";
+                valid = false;
+            }
+
+            // Password validation (not empty)
+            if (password.trim() === "") {
+                document.getElementById("passwordError").innerHTML = "Password is required.";
+                valid = false;
+            }
+
+            // If form is not valid, prevent submission
+            return valid;
+        }
+    </script>
+</body>
+</html>

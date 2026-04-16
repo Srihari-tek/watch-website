@@ -1,0 +1,243 @@
+
+
+.search-bar {
+    display: flex;
+    align-items: center;
+}
+
+.search-bar input[type="text"] {
+    padding: 8px;
+    width: 250px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    outline: none;
+}
+
+.search-button {
+    padding: 8px 15px;
+    margin-left: 5px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.search-button:hover {
+    background-color: #0056b3;
+}
+
+.top-buttons button {
+    background-color: #007bff;
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    margin-left: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.top-buttons button:hover {
+    background-color: #0056b3;
+}
+
+/* Navigation Menu */
+.extended-nav ul {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    list-style: none;
+    padding: 10px 0;
+    background-color: #343a40;
+    margin: 0;
+}
+
+.extended-nav ul li a {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    padding: 5px 10px;
+    transition: color 0.3s;
+}
+
+.extended-nav ul li a:hover {
+    color: #e67e22;
+}
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+    border-radius: 8px;
+    transition: transform 0.3s;
+}
+
+img:hover {
+    transform: scale(1.05);
+}
+
+
+/* Main Content */
+main {
+    padding: 20px;
+    text-align: center;
+}
+
+section {
+    background: #ffffff;
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    max-width: 1200px;
+}
+
+section h2 {
+    color: #333;
+}
+
+section p {
+    color: #666;
+}
+
+table {
+    width: 100%;
+    margin: 20px 0;
+    border-collapse: collapse;
+}
+
+table img {
+    border-radius: 10px;
+}
+
+/* Shop by Brands Section */
+.brand-gallery {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.brand-item {
+    text-align: center;
+}
+
+.brand-item img:hover {
+    transform: scale(1.1);
+}
+
+/* Footer */
+footer {
+    text-align: center;
+    padding: 15px;
+    background: #1c1c1e;
+    color: #fff;
+    margin-top: 20px;
+    font-size: 0.9em;
+    border-top: 4px solid #e67e22;
+}
+
+footer a {
+    color: #e67e22;
+    text-decoration: none;
+}
+
+footer a:hover {
+    text-decoration: underline;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .extended-nav ul {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .search-bar input[type="text"] {
+        width: 80%;
+    }
+    
+    .top-buttons {
+        text-align: center;
+    }
+}
+
+/* General Styles for Images */
+img {
+    max-width: 100%;
+    display: block;
+    border-radius: 8px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    margin-bottom: 20px; /* Space between images */
+}
+
+img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); /* Subtle shadow on hover */
+}
+
+/* Styles for Specific Image Sections */
+
+/* Exclusive Collections */
+table td img {
+    border: 2px solid #e67e22; /* Orange border to make exclusive images stand out */
+    padding: 5px;
+    background-color: #fff8f2; /* Light background to make the images pop */
+}
+
+/* New Arrivals */
+table td img:nth-child(2) {
+    border: 2px solid #007bff; /* Blue border for new arrivals */
+    padding: 5px;
+    background-color: #e6f0ff; /* Light blue background */
+}
+
+/* Featured Products */
+table td img:nth-child(3) {
+    border: 2px solid #28a745; /* Green border for featured products */
+    padding: 5px;
+    background-color: #e6ffe6; /* Light green background */
+}
+
+/* Shop by Brands Images */
+.brand-gallery .brand-item img {
+    border: 2px solid #333; /* Dark border for brand images */
+    padding: 10px;
+    background-color: #f8f8f8; /* Slightly off-white background */
+    transition: box-shadow 0.3s ease-in-out;
+}
+
+/* Hover effect for brand images */
+.brand-gallery .brand-item img:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    transform: scale(1.05);
+}
+
+/* Adjusting Brand Gallery for Better Spacing */
+.brand-gallery {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+/* Testimonials Blockquote */
+blockquote {
+    font-style: italic;
+    color: #555;
+    border-left: 4px solid #007bff; /* Blue line to visually differentiate the testimonial */
+    padding-left: 20px;
+    margin-bottom: 20px;
+}
+
+/* Spacing Between Sections */
+section {
+    margin-bottom: 30px;
+}

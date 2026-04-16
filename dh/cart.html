@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 0;
+        }
+
+        .cart-container {
+            max-width: 1000px;
+            margin: 50px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .cart-header h1 {
+            font-size: 32px;
+            margin: 0;
+        }
+
+        .cart-item-list {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .cart-item-list th, .cart-item-list td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .cart-item-list th {
+            background-color: #e67e22;
+            color: white;
+        }
+
+        .cart-item-list td img {
+            width: 80px;
+            height: auto;
+        }
+
+        .cart-item-list .item-details {
+            display: flex;
+            align-items: center;
+        }
+
+        .cart-item-list .item-name {
+            margin-left: 10px;
+        }
+
+        .quantity-input {
+            width: 50px;
+            padding: 5px;
+            font-size: 16px;
+            text-align: center;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+
+        .item-remove {
+            color: red;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .cart-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            font-size: 18px;
+        }
+
+        .total-price {
+            font-weight: bold;
+            color: #333;
+        }
+
+        .checkout-button {
+            padding: 12px 30px;
+            background-color: #e67e22;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .checkout-button:hover {
+            background-color: #d35400;
+        }
+    </style>
+</head>
+<body>
+    <div class="cart-container">
+        <div class="cart-header">
+            <h1>Your Cart</h1>
+            
+        </div>
+
+        <table class="cart-item-list">
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Total</th>
+                    <th>Remove</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="item-details">
+                        <img src="item1.png" alt="Item 1">
+                        <span class="item-name">Titan Heritage premium Watch</span>
+                    </td>
+                    <td>₹2500.00</td>
+                    <td><input type="number" class="quantity-input" value="1" min="1"></td>
+                    <td>₹2500.00</td>
+                    <td><span class="item-remove">×</span></td>
+                </tr>
+                <tr>
+                    <td class="item-details">
+                        <img src="item2.png" alt="Item 2">
+                        <span class="item-name">Smartwatch</span>
+                    </td>
+                    <td>₹4500.00</td>
+                    <td><input type="number" class="quantity-input" value="1" min="1"></td>
+                    <td>₹4500.00</td>
+                    <td><span class="item-remove">×</span></td>
+                </tr>
+                <tr>
+                    <td class="item-details">
+                        <img src="item3.png" alt="Item 3">
+                        <span class="item-name">Quartz Analog</span>
+                    </td>
+                    <td>₹1500.00</td>
+                    <td><input type="number" class="quantity-input" value="1" min="1"></td>
+                    <td>₹1500.00</td>
+                    <td><span class="item-remove">×</span></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <div class="cart-footer">
+            <span>Total Price: <span class="total-price">₹8500.00</span></span>
+            <button class="checkout-button">Proceed to Checkout</button>
+        </div>
+    </div>
+</body>
+</html>

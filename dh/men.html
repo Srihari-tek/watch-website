@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Men's Collection</title>
+    <style>
+        /* General styling */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        /* Left-side filter panel */
+        .filter-panel {
+            width: 300px;
+            padding: 20px;
+            background-color: #f9f9f9;
+            border-right: 2px solid #ddd;
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 100%;
+            box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+            z-index: 100;
+        }
+
+        .filter-panel h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+        }
+
+        .filter-panel label {
+            font-size: 1em;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .filter-panel input,
+        .filter-panel select {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .filter-panel button,
+        .home-button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px;
+            width: 100%;
+            cursor: pointer;
+            font-size: 1.2em;
+            margin-top: 10px;
+            border-radius: 5px;
+        }
+
+        .home-button {
+            background-color: #343a40;
+        }
+
+        .content-container {
+            margin-left: 320px; /* Adjusted for the larger filter panel */
+            padding: 20px;
+        }
+
+        /* Header and navigation styles */
+        header {
+            background-color: #343a40;
+            color: white;
+            padding: 20px;
+            width: 100%;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin: 0;
+        }
+
+        header p {
+            font-size: 1.2em;
+            margin-top: 5px;
+        }
+
+        nav {
+            background-color: #007bff;
+            padding: 10px;
+            text-align: center;
+        }
+
+        nav ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        nav li {
+            display: inline;
+            margin-right: 20px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.2em;
+        }
+
+        /* Main content section */
+        .content-container {
+            margin-left: 320px;
+            padding: 20px;
+        }
+
+        .watch-section {
+            background-color: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .watch-section h2 {
+            font-size: 2em;
+            color: #343a40;
+        }
+
+        .watch-section p {
+            font-size: 1.2em;
+            color: #666;
+        }
+
+        /* Flex container for the watches */
+        .watches-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap; /* Allows wrapping to the next row if the screen size is too small */
+    gap: 20px;
+    padding-top: 20px;
+}
+
+.watch-item {
+    width: 23%; /* Adjust width to fit 4 items in a row */
+    text-align: center;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    padding: 15px;
+}
+
+.watch-item img {
+    width: 100%;
+    max-width: 180px; /* Ensure images are a consistent size */
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.watch-item p {
+    font-size: 1em;
+    margin-top: 10px;
+    color: #333;
+}
+
+.watch-item .description {
+    border: 1px solid #ddd;
+    padding: 10px;
+    margin-top: 10px;
+    font-size: 0.9em; /* Smaller font size for description */
+}
+
+
+    </style>
+</head>
+<body onload="alert('Welcome to the Men\'s Collection!')">
+    <!-- Left Side Filter Panel -->
+    <div class="filter-panel">
+        <h3>Filters</h3>
+        
+        <!-- Price Range Filter -->
+        <div>
+            <label for="price-range">Price Range</label>
+            <input type="range" id="price-range" name="price-range" min="0" max="50000" step="1000">
+        </div>
+        
+        <!-- Rating Filter -->
+        <div>
+            <label for="rating">Rating</label>
+            <select id="rating" name="rating">
+                <option value="1">1 Star</option>
+                <option value="2">2 Stars</option>
+                <option value="3">3 Stars</option>
+                <option value="4">4 Stars</option>
+                <option value="5">5 Stars</option>
+            </select>
+        </div>
+
+        <!-- Category Filter -->
+        <div>
+            <label for="category">Category</label>
+            <select id="category" name="category">
+                <option value="all">All</option>
+                <option value="sport">Sport</option>
+                <option value="luxury">Luxury</option>
+                <option value="digital">Digital</option>
+            </select>
+        </div>
+
+        <!-- Strap Type Filter -->
+        <div>
+            <label for="strap-type">Strap Type</label>
+            <select id="strap-type" name="strap-type">
+                <option value="leather">Leather</option>
+                <option value="metal">Metal</option>
+                <option value="rubber">Rubber</option>
+            </select>
+        </div>
+
+        <!-- Strap Color Filter -->
+        <div>
+            <label for="strap-color">Strap Color</label>
+            <select id="strap-color" name="strap-color">
+                <option value="black">Black</option>
+                <option value="brown">Brown</option>
+                <option value="silver">Silver</option>
+                <option value="gold">Gold</option>
+            </select>
+        </div>
+
+        <!-- Home Link -->
+        <a href="tit.html" class="home-button">Go to Home</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content-container">
+        <header>
+            <h1>Men's Collection</h1>
+            <p>Explore a wide range of products for men.</p>
+        </header>
+
+        <nav>
+            <ul>
+                <li><a href="#watches">Watches</a></li>
+            </ul>
+        </nav>
+
+        <div class="watch-section" id="watches">
+            <h2>Watches</h2>
+            <p>Discover stylish and functional watches.</p>
+
+            <div class="watches-container">
+                <!-- Watch 1 -->
+                <div class="watch-item">
+                    <a href="common_buy_page.html">
+                        <img src="watchm1.jpg" alt="Men's Watch 1">
+                    </a>
+                    <p>Classic men's wristwatch - ₹10,999</p>
+                    <p>Rating: ★★★★☆</p>
+                    <div class="description">
+                        <p>A sleek, classic design with a leather strap. Perfect for daily wear.</p>
+                    </div>
+                </div>
+            
+                <!-- Watch 2 -->
+                <div class="watch-item">
+                    <a href="common_buy_page.html">
+                        <img src="watchm2.jpg" alt="Men's Watch 2">
+                    </a>
+                    <p>Sporty digital watch - ₹5,499</p>
+                    <p>Rating: ★★★☆☆</p>
+                    <div class="description">
+                        <p>Stylish digital watch with multiple features for active men.</p>
+                    </div>
+                </div>
+            
+                <!-- Watch 3 -->
+                <div class="watch-item">
+                    <a href="common_buy_page.html">
+                        <img src="watchm3.jpg" alt="Men's Watch 3">
+                    </a>
+                    <p>Luxury men's watch - ₹25,999</p>
+                    <p>Rating: ★★★★★</p>
+                    <div class="description">
+                        <p>An elegant luxury watch designed for prestigious occasions.</p>
+                    </div>
+                </div>
+            
+                <!-- Watch 4 -->
+                <div class="watch-item">
+                    <a href="common_buy_page.html">
+                        <img src="watchm4.jpg" alt="Men's Watch 4">
+                    </a>
+                    <p>Sporty chronograph - ₹15,499</p>
+                    <p>Rating: ★★★★☆</p>
+                    <div class="description">
+                        <p>Advanced chronograph features with a sporty look.</p>
+                    </div>
+                </div>
+            
+                <!-- Watch 5 -->
+                <div class="watch-item">
+                    <a href="common_buy_page.html">
+                        <img src="watchm5.jpg" alt="Men's Watch 5">
+                    </a>
+                    <p>Minimalist analog watch - ₹7,999</p>
+                    <p>Rating: ★★★★☆</p>
+                    <div class="description">
+                        <p>A minimalist design with a focus on simplicity and elegance.</p>
+                    </div>
+                </div>
+            
+                <!-- Watch 6 -->
+                <div class="watch-item">
+                    <a href="common_buy_page.html">
+                        <img src="watchm6.jpg" alt="Men's Watch 6">
+                    </a>
+                    <p>Elegant steel bracelet watch - ₹18,499</p>
+                    <p>Rating: ★★★★★</p>
+                    <div class="description">
+                        <p>A timeless design with a polished stainless steel bracelet.</p>
+                    </div>
+                </div>
+            
+                <!-- Watch 7 -->
+                <div class="watch-item">
+                    <a href="common_buy_page.html">
+                        <img src="watchm7.jpg" alt="Men's Watch 7">
+                    </a>
+                    <p>High-performance sports watch - ₹22,999</p>
+                    <p>Rating: ★★★★★</p>
+                    <div class="description">
+                        <p>Designed for sports enthusiasts with advanced features.</p>
+                    </div>
+                </div>
+            
+                <!-- Watch 8 -->
+                <div class="watch-item">
+                    <a href="common_buy_page.html">
+                        <img src="watchm8.jpg" alt="Men's Watch 8">
+                    </a>
+                    <p>Fashion-forward watch - ₹9,999</p>
+                    <p>Rating: ★★★★☆</p>
+                    <div class="description">
+                        <p>A fashionable watch designed for trendsetters.</p>
+                    </div>
+                </div>
+            </div>
+            
+            </div>
+        </div>
+    </div>
+</body>
+</html>
+
+  
+  
+  
+  
+  
+  
+  
+  
+ 
