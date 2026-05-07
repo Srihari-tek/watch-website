@@ -1,11 +1,96 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sign Up - Titan Inspired Website</title>
-    <style>
-        body {
+ <head>
+  <script>
+   // Security validation function for form submission
+async function validateInputSecurity(event) {
+    event.preventDefault();
+    event.stopPropagation();
+    
+    // Check if we're running via HTTP/HTTPS (not file://)
+    if (window.location.protocol === 'file:') {
+        console.warn('⚠️ Validation disabled: Running from file:// protocol. Forms will submit without validation.');
+        console.info('📝 Note: Validation works when served via HTTP/HTTPS');
+        event.target.submit();
+        return true;
+    }
+    
+    const form = event.target;
+    const formData = new FormData(form);
+    const data = {};
+    
+    // Convert FormData to JSON object
+    formData.forEach((value, key) => {
+        data[key] = value;
+    });
+    
+    // Log data being sent
+    console.log('Validating form data:', data);
+    
+    try {
+        // Construct the API URL based on current location
+        const apiUrl = window.location.origin + '/api/validate';
+        
+        const response = await fetch(apiUrl, {
+            method: "POST",
+            headers: { 
+                "Content-Type": "application/json",
+                "X-Requested-With": "XMLHttpRequest"
+            },
+            body: JSON.stringify(data),
+            credentials: 'include'
+        });
+        
+        if (!response.ok) {
+            throw new Error('HTTP error! status: ' + response.status);
+        }
+        
+        const result = await response.json();
+        console.log('Validation response:', result);
+        
+        if (result.is_attack) {
+            alert("⚠️ SECURITY ALERT!\n\nPotentially malicious input detected in your form!\n\nThreats detected: " + result.threats.join(", ") + "\n\nSubmission has been blocked for your protection.");
+            console.warn("Security validation blocked submission:", result);
+            return false;
+        }
+        
+        // Submission is safe, proceed
+        console.log("✓ Form passed security validation");
+        form.submit();
+    } catch (error) {
+        console.error("Validation error:", error);
+        // On error, ask user if they want to proceed
+        if (confirm("Could not validate input. Do you want to proceed anyway?")) {
+            form.submit();
+        }
+        return false;
+    }
+}
+
+// Add validation to all forms on page load
+document.addEventListener('DOMContentLoaded', function() {
+    const forms = document.querySelectorAll('form');
+    console.log('Found ' + forms.length + ' form(s) on page');
+    
+    // Check if running via HTTP/HTTPS
+    if (window.location.protocol === 'file:') {
+        console.warn('⚠️ Running from file:// - Validation disabled. Please serve via HTTP/HTTPS for security validation.');
+        return;
+    }
+    
+    forms.forEach((form, index) => {
+        form.addEventListener('submit', validateInputSecurity);
+        console.log('Attached security validation to form ' + (index + 1));
+    });
+});
+  </script>
+  <meta charset="utf-8"/>
+  <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+  <title>
+   Sign Up - Titan Inspired Website
+  </title>
+  <style>
+   body {
             font-family: Arial, sans-serif;
             background-color: #121212;
             display: flex;
@@ -78,18 +163,27 @@
         .signup-container a:hover {
             text-decoration: underline;
         }
-    </style>
-</head>
-<body>
-    <div class="signup-container">
-        <h2>Create a New Account</h2>
-        <form action="account.html" method="post">
-            <input type="text" name="username" placeholder="Username" required>
-            <input type="email" name="email" placeholder="Email" required>
-            <input type="password" name="password" placeholder="Password" required>
-            <button type="submit">Sign Up</button>
-        </form>
-        <p>Already have an account? <a href="account.html">Login</a></p>
-    </div>
-</body>
+  </style>
+ </head>
+ <body>
+  <div class="signup-container">
+   <h2>
+    Create a New Account
+   </h2>
+   <form action="account.html" method="post">
+    <input name="username" placeholder="Username" required="" type="text"/>
+    <input name="email" placeholder="Email" required="" type="email"/>
+    <input name="password" placeholder="Password" required="" type="password"/>
+    <button type="submit">
+     Sign Up
+    </button>
+   </form>
+   <p>
+    Already have an account?
+    <a href="account.html">
+     Login
+    </a>
+   </p>
+  </div>
+ </body>
 </html>
