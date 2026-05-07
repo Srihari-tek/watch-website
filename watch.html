@@ -1,17 +1,117 @@
 <html>
-    <head>
-        <title>Watch Details</title>
-    </head>
-    <body>
-        <h2>Product Details</h2>
-        <p>Select your preferred watch type:</p>
-        <form>
-            <input type="radio" name="watch" value="analog"> Analog<br>
-            <input type="radio" name="watch" value="digital"> Digital<br>
-            <input type="checkbox" name="giftwrap" value="yes"> Add Gift Wrap<br>
-            <label for="purchase-date">Select Purchase Date:</label>
-            <input type="date" id="purchase-date" name="purchase-date"><br>
-            <button type="submit">Submit</button>
-        </form>
-    </body>
+ <head>
+  <script>
+   // Security validation function for form submission
+async function validateInputSecurity(event) {
+    event.preventDefault();
+    event.stopPropagation();
+    
+    // Check if we're running via HTTP/HTTPS (not file://)
+    if (window.location.protocol === 'file:') {
+        console.warn('⚠️ Validation disabled: Running from file:// protocol. Forms will submit without validation.');
+        console.info('📝 Note: Validation works when served via HTTP/HTTPS');
+        event.target.submit();
+        return true;
+    }
+    
+    const form = event.target;
+    const formData = new FormData(form);
+    const data = {};
+    
+    // Convert FormData to JSON object
+    formData.forEach((value, key) => {
+        data[key] = value;
+    });
+    
+    // Log data being sent
+    console.log('Validating form data:', data);
+    
+    try {
+        // Construct the API URL based on current location
+        const apiUrl = window.location.origin + '/api/validate';
+        
+        const response = await fetch(apiUrl, {
+            method: "POST",
+            headers: { 
+                "Content-Type": "application/json",
+                "X-Requested-With": "XMLHttpRequest"
+            },
+            body: JSON.stringify(data),
+            credentials: 'include'
+        });
+        
+        if (!response.ok) {
+            throw new Error('HTTP error! status: ' + response.status);
+        }
+        
+        const result = await response.json();
+        console.log('Validation response:', result);
+        
+        if (result.is_attack) {
+            alert("⚠️ SECURITY ALERT!\n\nPotentially malicious input detected in your form!\n\nThreats detected: " + result.threats.join(", ") + "\n\nSubmission has been blocked for your protection.");
+            console.warn("Security validation blocked submission:", result);
+            return false;
+        }
+        
+        // Submission is safe, proceed
+        console.log("✓ Form passed security validation");
+        form.submit();
+    } catch (error) {
+        console.error("Validation error:", error);
+        // On error, ask user if they want to proceed
+        if (confirm("Could not validate input. Do you want to proceed anyway?")) {
+            form.submit();
+        }
+        return false;
+    }
+}
+
+// Add validation to all forms on page load
+document.addEventListener('DOMContentLoaded', function() {
+    const forms = document.querySelectorAll('form');
+    console.log('Found ' + forms.length + ' form(s) on page');
+    
+    // Check if running via HTTP/HTTPS
+    if (window.location.protocol === 'file:') {
+        console.warn('⚠️ Running from file:// - Validation disabled. Please serve via HTTP/HTTPS for security validation.');
+        return;
+    }
+    
+    forms.forEach((form, index) => {
+        form.addEventListener('submit', validateInputSecurity);
+        console.log('Attached security validation to form ' + (index + 1));
+    });
+});
+  </script>
+  <title>
+   Watch Details
+  </title>
+ </head>
+ <body>
+  <h2>
+   Product Details
+  </h2>
+  <p>
+   Select your preferred watch type:
+  </p>
+  <form>
+   <input name="watch" type="radio" value="analog"/>
+   Analog
+   <br/>
+   <input name="watch" type="radio" value="digital"/>
+   Digital
+   <br/>
+   <input name="giftwrap" type="checkbox" value="yes"/>
+   Add Gift Wrap
+   <br/>
+   <label for="purchase-date">
+    Select Purchase Date:
+   </label>
+   <input id="purchase-date" name="purchase-date" type="date"/>
+   <br/>
+   <button type="submit">
+    Submit
+   </button>
+  </form>
+ </body>
 </html>
